@@ -1,0 +1,35 @@
+{
+    "model": "XGBoost",
+    "validation_strategy": "chronological",
+    "features": [
+        "size_mb",
+        "hour_of_day",
+        "day_of_week",
+        "concurrent_jobs",
+        "queue_depth",
+        "dest_latency_ms",
+        "chunk_size_mb",
+        "quota_warning",
+        "file_type",
+        "protocol",
+        "source",
+        "region"
+    ],
+    "training_rows": 33257,
+    "validation_rows": 6743,
+    "accuracy": 0.800978792822186,
+    "precision": 0.4444444444444444,
+    "recall": 0.014958863126402393,
+    "f1": 0.02894356005788712,
+    "roc_auc": 0.6113592033672107,
+    "pr_auc": 0.27579830292680285,
+    "brier_score": 0.15559081733226776,
+    "confusion_matrix": {
+        "tn": 5381,
+        "fp": 25,
+        "fn": 1317,
+        "tp": 20
+    },
+    "three_way_operational_cost": 10882,
+    "three_way_average_cost": 1.613821741064808
+}

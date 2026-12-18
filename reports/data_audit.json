@@ -1,0 +1,64 @@
+{
+    "dataset": "C:\\Users\\rishi\\imdx-early-warning\\Track3_AI_ML\\data\\train.csv",
+    "rows": 40000,
+    "columns": 20,
+    "failure_rate": 0.204475,
+    "target_distribution": {
+        "0": 31821,
+        "1": 8179
+    },
+    "duplicate_rows": 0,
+    "duplicate_job_ids": 0,
+    "unique_tenants": 60,
+    "date_range": {
+        "start": "2026-01-01 00:01:00+00:00",
+        "end": "2026-06-30 23:54:00+00:00"
+    },
+    "missing_values": {
+        "job_id": 0,
+        "tenant_id": 0,
+        "file_type": 0,
+        "size_mb": 0,
+        "protocol": 0,
+        "source": 0,
+        "region": 0,
+        "job_start_ts": 0,
+        "hour_of_day": 0,
+        "day_of_week": 0,
+        "concurrent_jobs": 0,
+        "queue_depth": 0,
+        "dest_latency_ms": 0,
+        "chunk_size_mb": 0,
+        "quota_warning": 0,
+        "actual_duration_s": 0,
+        "retry_count": 0,
+        "partial_bytes_transferred": 0,
+        "error_code": 31821,
+        "failed": 0
+    },
+    "safe_features": [
+        "tenant_id",
+        "file_type",
+        "size_mb",
+        "protocol",
+        "source",
+        "region",
+        "job_start_ts",
+        "hour_of_day",
+        "day_of_week",
+        "concurrent_jobs",
+        "queue_depth",
+        "dest_latency_ms",
+        "chunk_size_mb",
+        "quota_warning"
+    ],
+    "excluded_leakage": {
+        "actual_duration_s": "Actual duration is only known after the transfer completes.",
+        "retry_count": "Retry count is generated during transfer execution.",
+        "partial_bytes_transferred": "Transferred bytes are only observed during or after execution.",
+        "error_code": "Error codes are generated when a transfer encounters an error."
+    },
+    "excluded_identifiers": {
+        "job_id": "Unique identifier, not a predictive feature."
+    }
+}
