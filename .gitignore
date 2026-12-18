@@ -8,3 +8,7 @@ __pycache__/
 !.env.example
 
 /train.csv
+
+/data/train.csv
+
+/data/train.csv

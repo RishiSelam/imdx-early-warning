@@ -137,7 +137,7 @@ The assignment specifies the following operational cost matrix:
 | False alarm | 2 |
 | Human review | 4 |
 
-The three-way decision system evaluates the expected costs of predicting success, predicting failure, or requesting human review.
+The decision system compares the expected costs of predicting success, predicting failure, or requesting human review. Under the current cost matrix, human review is never selected because its fixed cost (4) exceeds the maximum expected false-alarm cost (2).
 
 A separate threshold sweep evaluates the trade-off between binary classification performance and operational cost.
 
@@ -187,7 +187,7 @@ This demonstrates the trade-off between failure detection and alert volume.
 - The default binary classification operating point has very low recall.
 - Lower thresholds substantially increase false-positive alerts.
 - The model requires further calibration and threshold validation.
-- The current project does not include a completed API or production deployment.
+- The current project does not include an implemented prediction API or production deployment.
 - The reported validation results should not be interpreted as guaranteed future performance.
 
 ## Installation
@@ -227,7 +227,7 @@ python src/validation_analysis.py
 python src/train_model.py
 ```
 
-The validation analysis generates the chronological split artifacts consumed by model training.
+The validation analysis generates the chronological split artifacts consumed by model training. The dataset must be supplied locally as `data/train.csv`; it is excluded from Git.
 
 Generated model artifacts and evaluation reports are saved in the `models/` and `reports/` directories.
 
