@@ -1,33 +1,38 @@
 ﻿
 import pytest
-import httpx
 import numpy as np
+import httpx
 
 from api import main
 
 
 @pytest.fixture
-async def client():
+def client():
     transport = httpx.ASGITransport(app=main.app)
 
-    async with httpx.AsyncClient(
-        transport=transport,
-        base_url="http://test",
-    ) as client:
-        yield client
+    async def make_client():
+        async with httpx.AsyncClient(
+            transport=transport,
+            base_url="http://test",
+        ) as client:
+            yield client
+
+    return make_client
 
 
-@pytest.mark.anyio
+@pytest.mark.asyncio
 async def test_health_endpoint(client):
-    response = await client.get("/health")
+    async for c in client():
+        response = await c.get("/health")
 
     assert response.status_code == 200
     assert response.json()["model_loaded"] is True
 
 
-@pytest.mark.anyio
+@pytest.mark.asyncio
 async def test_root_endpoint(client):
-    response = await client.get("/")
+    async for c in client():
+        response = await c.get("/")
 
     assert response.status_code == 200
     assert response.json()["status"] == "running"
@@ -52,7 +57,7 @@ def test_review_is_not_selected_under_current_costs():
         assert decision != "review"
 
 
-@pytest.mark.anyio
+@pytest.mark.asyncio
 async def test_prediction_endpoint(client, monkeypatch):
     class FakeModel:
         def predict_proba(self, data):
@@ -76,7 +81,8 @@ async def test_prediction_endpoint(client, monkeypatch):
         "region": "us-east",
     }
 
-    response = await client.post("/predict", json=payload)
+    async for c in client():
+        response = await c.post("/predict", json=payload)
 
     assert response.status_code == 200
     result = response.json()
@@ -86,11 +92,45 @@ async def test_prediction_endpoint(client, monkeypatch):
     assert "expected_costs" in result
 
 
-@pytest.mark.anyio
+@pytest.mark.asyncio
 async def test_extra_features_are_rejected(client):
-    response = await client.post(
-        "/predict",
-        json={"unexpected_feature": 123},
-    )
+    async for c in client():
+        response = await c.post(
+            "/predict",
+            json={"unexpected_feature": 123},
+        )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_negative_file_size_is_rejected(client):
+    async for c in client():
+        response = await c.post(
+            "/predict",
+            json={"size_mb": -10},
+        )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_invalid_hour_is_rejected(client):
+    async for c in client():
+        response = await c.post(
+            "/predict",
+            json={"hour_of_day": 25},
+        )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_invalid_day_is_rejected(client):
+    async for c in client():
+        response = await c.post(
+            "/predict",
+            json={"day_of_week": 7},
+        )
 
     assert response.status_code == 422
